@@ -1,0 +1,19 @@
+# ==============================================================================
+# Mysuru Tourism Hub - Local Development Configuration Template
+# ==============================================================================
+# Copy this file to: src/main/resources/db.properties
+# (db.properties is ignored by .gitignore so your real credentials stay private)
+#
+# On Railway, configure environment variables instead of using db.properties:
+#   MYSQLHOST, MYSQLPORT, MYSQLDATABASE, MYSQLUSER, MYSQLPASSWORD
+#   (or DB_URL, DB_USERNAME, DB_PASSWORD), plus ADMIN_USERNAME and ADMIN_PASSWORD
+# ==============================================================================
+
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/mysuru_tourism?sslMode=PREFERRED&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+db.username=YOUR_MYSQL_USERNAME
+db.password=YOUR_MYSQL_PASSWORD
+
+# Admin Dashboard Login Credentials (for local development only)
+admin.username=YOUR_ADMIN_USERNAME
+admin.password=YOUR_ADMIN_PASSWORD

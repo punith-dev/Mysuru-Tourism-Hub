@@ -1,0 +1,43 @@
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h3>Mysuru Tourism Hub</h3>
+                <p>
+                    Your smart local portal to discover Mysuru District's royal heritage landmarks,
+                    welcoming sample homestays, and knowledgeable local tour guides.
+                </p>
+                <p style="margin-top: 10px; font-size: 0.82rem; color: #d6c5ae;">
+                    Note: Homestay and tour guide listings are sample demonstration data created for
+                    academic project showcase purposes.
+                </p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.jsp">Home</a></li>
+                    <li><a href="places.jsp">Tourist Places</a></li>
+                    <li><a href="homestays.jsp">Homestays</a></li>
+                    <li><a href="guides.jsp">Tour Guides</a></li>
+                    <li><a href="booking.jsp">Book Homestay / Guide</a></li>
+                    <li><a href="admin.jsp">Admin Portal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Tourism Help Desk (Demo)</h4>
+                <p>Sayyaji Rao Road, Mysuru - 570001</p>
+                <p>Karnataka, India</p>
+                <p>Helpline: +91 821 000 2026 (Sample)</p>
+                <p>Email: helpdesk@mysurutourismhub.demo</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Mysuru Tourism Hub. Smart Local Tourism Portal.</span>
+            <span>Developed using Java 21, Jakarta Servlets, JSP &amp; MySQL</span>
+        </div>
+    </div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<%
+    boolean isAdminLoggedIn = (session != null && session.getAttribute("adminUser") != null);
+    String currentPageTitle = (pageTitle != null && !pageTitle.isEmpty())
+            ? pageTitle + " | Mysuru Tourism Hub"
+            : "Mysuru Tourism Hub";
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= esc(currentPageTitle) %></title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="index.jsp" class="brand">
+            <span class="brand-crest">M</span>
+            <span class="brand-text">
+                <span class="brand-title">Mysuru Tourism Hub</span>
+                <span class="brand-subtitle">Heritage &amp; Hospitality Portal</span>
+            </span>
+        </a>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.jsp" class="<%= "home".equals(activePage) ? "active" : "" %>">Home</a></li>
+            <li><a href="places.jsp" class="<%= "places".equals(activePage) ? "active" : "" %>">Tourist Places</a></li>
+            <li><a href="homestays.jsp" class="<%= "homestays".equals(activePage) ? "active" : "" %>">Homestays</a></li>
+            <li><a href="guides.jsp" class="<%= "guides".equals(activePage) ? "active" : "" %>">Tour Guides</a></li>
+            <li><a href="booking.jsp" class="nav-cta <%= "booking".equals(activePage) ? "active" : "" %>">Book Now</a></li>
+            <% if (isAdminLoggedIn) { %>
+                <li><a href="admin.jsp" class="<%= "admin".equals(activePage) ? "active" : "" %>">Admin Dashboard</a></li>
+            <% } else { %>
+                <li><a href="login.jsp" class="<%= "login".equals(activePage) ? "active" : "" %>">Admin Login</a></li>
+            <% } %>
+        </ul>
+    </div>
+</header>
+<main>

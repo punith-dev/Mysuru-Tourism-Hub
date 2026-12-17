@@ -1,0 +1,94 @@
+<%@ page import="java.text.NumberFormat, java.util.Locale" %>
+<%!
+    public String esc(String value) {
+        if (value == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder(value.length());
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            switch (c) {
+                case '&': sb.append("&amp;"); break;
+                case '<': sb.append("&lt;"); break;
+                case '>': sb.append("&gt;"); break;
+                case '"': sb.append("&quot;"); break;
+                case '\'': sb.append("&#39;"); break;
+                default: sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
+
+    public String escJs(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replace("\\", "\\\\")
+                    .replace("'", "\\'")
+                    .replace("\"", "\\\"")
+                    .replace("\r", "")
+                    .replace("\n", " ")
+                    .replace("<", "\\u003C")
+                    .replace(">", "\\u003E");
+    }
+
+    public String formatPrice(String rawPrice) {
+        if (rawPrice == null || rawPrice.trim().isEmpty()) {
+            return "0";
+        }
+        String trimmed = rawPrice.trim();
+        try {
+            double amount = Double.parseDouble(trimmed);
+            NumberFormat nf = NumberFormat.getNumberInstance(new Locale("en", "IN"));
+            if (amount == Math.floor(amount)) {
+                nf.setMaximumFractionDigits(0);
+            } else {
+                nf.setMinimumFractionDigits(2);
+                nf.setMaximumFractionDigits(2);
+            }
+            return nf.format(amount);
+        } catch (NumberFormatException e) {
+            return esc(trimmed);
+        }
+    }
+
+    public String formatExperience(String rawExperience) {
+        if (rawExperience == null || rawExperience.trim().isEmpty()) {
+            return "Experienced";
+        }
+        String trimmed = rawExperience.trim();
+        if (trimmed.matches("\\d+")) {
+            return trimmed + " years";
+        }
+        return esc(trimmed);
+    }
+
+    public String fallbackPlaceImage(String placeName) {
+        String lower = placeName == null ? "" : placeName.toLowerCase();
+        if (lower.contains("chamundi")) {
+            return "images/chamundi_hills.jpg";
+        }
+        if (lower.contains("brindavan") || lower.contains("krs")) {
+            return "images/brindavan_gardens.jpg";
+        }
+        if (lower.contains("philomena") || lower.contains("church") || lower.contains("cathedral")) {
+            return "images/st_philomena_church.jpg";
+        }
+        if (lower.contains("zoo") || lower.contains("chamarajendra")) {
+            return "images/mysuru_zoo.jpg";
+        }
+        return "images/mysore_palace.jpg";
+    }
+
+    public String resolvePlaceImage(String dbImage, String placeName) {
+        if (dbImage == null || dbImage.trim().isEmpty()) {
+            return fallbackPlaceImage(placeName);
+        }
+        String cleaned = dbImage.trim();
+        if (cleaned.startsWith("http://") || cleaned.startsWith("https://")
+                || cleaned.startsWith("images/") || cleaned.startsWith("/")) {
+            return cleaned;
+        }
+        return "images/" + cleaned;
+    }
+%>
